@@ -432,7 +432,7 @@ public partial class SceneModelNode : PipelineNode
             var animationNames = animationLibrary.GetAnimationList();
             foreach (var animationName in animationNames)
             {
-                untouchedProps.Add(["libraries", animationLibraryName, "_data", animationName, "loop_mode"]);
+                untouchedProps.Add(["libraries/", "_data", animationName, "loop_mode"]);
             }
         }
 
