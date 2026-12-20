@@ -19,9 +19,14 @@ public partial class PipeContext : Node
     private Array<NodeDependency> _nodeDependencies;
     private bool _completedFirstImport = false;
 
+    private bool WithinActiveEditor()
+    {
+        return !OS.HasFeature("editor_runtime") && Owner == EditorInterface.Singleton.GetEditedSceneRoot();
+    }
+
     public override void _Ready()
     {
-        if (OS.HasFeature("editor_runtime"))
+        if (!WithinActiveEditor())
         {
             return;
         }
@@ -63,7 +68,7 @@ public partial class PipeContext : Node
 
     public override void _EnterTree()
     {
-        if (OS.HasFeature("editor_runtime"))
+        if (!WithinActiveEditor())
         {
             return;
         }
@@ -280,7 +285,7 @@ public partial class PipeContext : Node
 
     public override void _ExitTree()
     {
-        if (OS.HasFeature("editor_runtime"))
+        if (!WithinActiveEditor())
         {
             return;
         }
